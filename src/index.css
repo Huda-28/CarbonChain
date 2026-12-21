@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F3F5F4;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDF1F0;
+  --color-border-hairline: #DCE2E0;
+  --color-ink: #0C1815;
+  --color-ink-muted: #4D5E59;
+  --color-accent: #0D6B4F;
+  --color-accent-hover: #0A543E;
+  --color-accent-soft: #E6F2ED;
+  --color-nominal: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color: #E8F0ED;
+    background-color: #08110F;
+    color-scheme: dark;
+  }
+
+  html[dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #14966F;
+    outline-offset: 2px;
+  }
+}
+
+/* Precision elevated surface utility */
+.eco-panel {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE2E0;
+  box-shadow: 0 1px 2px rgba(12, 24, 21, 0.04), 0 4px 12px -4px rgba(12, 24, 21, 0.03);
+}
+
+.dark .eco-panel {
+  background-color: #0F1D1A;
+  border-color: #1D302B;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Subtle architectural dot grid for hero banner */
+.eco-hero-mesh {
+  background:
+    radial-gradient(ellipse 70% 90% at 88% 15%, rgba(20, 150, 111, 0.22), transparent 65%),
+    radial-gradient(ellipse 50% 80% at 12% 100%, rgba(13, 107, 79, 0.16), transparent 70%),
+    linear-gradient(135deg, #0B1915 0%, #0F251F 55%, #0C1B17 100%);
+}
+
+/* Custom accessible range slider */
+input[type="range"].eco-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #D0D8D5;
+}
+
+.dark input[type="range"].eco-slider {
+  background: #243832;
+}
+
+input[type="range"].eco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0D6B4F;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(12, 24, 21, 0.28);
+  cursor: pointer;
+}
+
+.dark input[type="range"].eco-slider::-webkit-slider-thumb {
+  background: #1FB285;
+  border-color: #0F1D1A;
+}
+
+input[type="range"].eco-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0D6B4F;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(12, 24, 21, 0.28);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

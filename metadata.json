@@ -1,0 +1,6 @@
+{
+  "name": "EcoSense",
+  "description": "Supply chain sustainability platform featuring ISO 14083 carbon emission modeling, AI-powered ESG report analysis and greenwashing auditing, TOPSIS supplier ranking, global route hotspot mapping, and seasonal emissions forecasting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
